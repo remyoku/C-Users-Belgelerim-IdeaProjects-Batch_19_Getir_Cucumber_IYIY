@@ -39,12 +39,13 @@ public class MobileUtils implements Locators {
         return By.xpath("//*[@text='"+text+"']");
     }
 
-    public static void swipeV(double startPoint, double endPoint){
+    public static void swipeV(double startPoint, double endPoint ){
         int width = getDriver().manage().window().getSize().width;
         int height = getDriver().manage().window().getSize().height;
 
         PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
         Sequence swipe = new Sequence(finger, 1);
+
         swipe.addAction(finger.createPointerMove(Duration.ofMillis(0),
                 PointerInput.Origin.viewport(), width / 2, (int)(height * startPoint)));
         swipe.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));  //pressAction

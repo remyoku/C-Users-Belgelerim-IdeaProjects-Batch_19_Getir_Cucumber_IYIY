@@ -13,4 +13,7 @@ public class BasketPage extends BasePage {
 
     @FindBy(id="ga_toolbar_leftIconImageView")
     public WebElement backArrowBtn;
+
+    @FindBy(id = "com.getir.casestudy.dev:id/tvTotalTitle")
+    public WebElement totalAmount;
 }

@@ -3,6 +3,7 @@ package com.getir.step_definitions;
 import com.getir.pages.BasketPage;
 import com.getir.pages.HomePage;
 import com.getir.pages.LoginPage;
+import com.getir.pages.ProductPage;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -16,6 +17,7 @@ public class GetirAddToBasket_StepDefs {
     HomePage homePage = new HomePage();
 
     BasketPage basketPage = new BasketPage();
+    ProductPage productPage = new ProductPage();
 
     @Given("The user opens the Getir apk and enters credentials {string} and {string}")
     public void the_user_opens_the_getir_apk_and_enters_credentials_and(String username, String password) {
@@ -53,4 +55,21 @@ public class GetirAddToBasket_StepDefs {
         int actualListSize = homePage.getNumberOfMenuItems();
         Assert.assertEquals(expectedListSize, actualListSize);
     }
+
+    @When("The user clicks the {string} category")
+    public void the_user_clicks_the_category(String categoryName) {
+        homePage.clickToCategory(categoryName);
+    }
+
+    @When("The user adds product with name : {string}")
+    public void the_user_adds_product_with_name(String productName) {
+
+        productPage.addProductToBasket(productName);
+    }
+    @Then("The user verifies that {string}")
+    public void the_user_verifies_that(String expectedAmount) {
+        String actualAmount = basketPage.totalAmount.getText();
+        Assert.assertEquals(expectedAmount, actualAmount);
+    }
+
 }

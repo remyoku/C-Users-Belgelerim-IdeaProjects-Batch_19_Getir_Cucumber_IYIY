@@ -1,6 +1,8 @@
 package com.getir.pages;
 
-import com.getir.utils.MobileUtils;
+import static com.getir.utils.Driver.*;
+
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -39,10 +41,16 @@ public class HomePage extends BasePage{
         }
         System.out.println("set = " + set);
 
+        swipeUntil(getLocatorByText("Meyve ve Sebze"),.3,.8);
         return set;
     }
     public int getNumberOfMenuItems(){
         return getHomePageMenuItemNames().size();
+    }
+
+    public void clickToCategory(String categoryName){
+        swipeAndClick(By.xpath("//*[@text='"+categoryName+"']"),.6,.3);
+
     }
 
 }
